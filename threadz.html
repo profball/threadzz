@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Threadz — Trending Fashion Aggregator 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --accent: #D85A30;
+    --accent2: #1D9E75;
+    --accent3: #378ADD;
+    --bg: #FAFAF8;
+    --bg2: #F3F2EE;
+    --bg3: #ECEAE4;
+    --text: #1A1A18;
+    --text2: #5F5E5A;
+    --text3: #888780;
+    --border: rgba(26,26,24,0.12);
+    --border2: rgba(26,26,24,0.2);
+    --card: #FFFFFF;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141412;
+      --bg2: #1D1D1B;
+      --bg3: #252523;
+      --text: #F0EFE9;
+      --text2: #A8A79F;
+      --text3: #6B6A65;
+      --border: rgba(240,239,233,0.1);
+      --border2: rgba(240,239,233,0.18);
+      --card: #1D1D1B;
+    }
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ── TOPBAR ── */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    height: 56px;
+    backdrop-filter: blur(12px);
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.5px;
+    text-decoration: none;
+  }
+  .logo span { color: var(--accent); }
+
+  nav { display: flex; gap: 2rem; align-items: center; }
+  nav a {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text2);
+    text-decoration: none;
+    cursor: pointer;
+    transition: color .2s;
+    padding: 4px 0;
+    border-bottom: 1.5px solid transparent;
+  }
+  nav a:hover { color: var(--text); }
+  nav a.active { color: var(--text); font-weight: 500; border-bottom-color: var(--accent); }
+
+  .topbar-right { display: flex; align-items: center; gap: 1rem; }
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 6px 14px;
+    font-size: 13px;
+    color: var(--text2);
+    cursor: text;
+    transition: border-color .2s;
+  }
+  .search-box:hover { border-color: var(--border2); }
+  .search-box input {
+    background: none;
+    border: none;
+    outline: none;
+    font-size: 13px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    width: 140px;
+  }
+  .search-box input::placeholder { color: var(--text3); }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 4rem 2rem 2rem;
+    max-width: 1200px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '2026';
+    position: absolute;
+    right: -20px;
+    top: 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 160px;
+    font-weight: 700;
+    color: var(--border);
+    pointer-events: none;
+    line-height: 1;
+    user-select: none;
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--text);
+    margin-bottom: 1.25rem;
+    max-width: 700px;
+  }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero p {
+    font-size: 15px;
+    color: var(--text2);
+    max-width: 520px;
+    line-height: 1.75;
+    margin-bottom: 1.5rem;
+  }
+  .hero-stores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 1rem;
+  }
+  .store-chip {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 100px;
+    border: 1px solid var(--border2);
+    color: var(--text2);
+    background: var(--card);
+    cursor: pointer;
+    transition: all .2s;
+    text-decoration: none;
+  }
+  .store-chip:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  /* ── FILTER BAR ── */
+  .filter-bar {
+    padding: 1rem 2rem;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 56px;
+    z-index: 100;
+    background: var(--bg);
+  }
+  .pill {
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid var(--border2);
+    background: transparent;
+    color: var(--text2);
+    font-family: 'DM Sans', sans-serif;
+    transition: all .2s;
+    white-space: nowrap;
+  }
+  .pill.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .pill:hover:not(.active) { background: var(--bg2); color: var(--text); }
+
+  /* ── MAIN LAYOUT ── */
+  .main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  @media (max-width: 900px) {
+    .main { grid-template-columns: 1fr; gap: 2rem; }
+  }
+
+  /* ── SECTION HEADERS ── */
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: .75rem;
+    margin-bottom: 1.25rem;
+  }
+  .section-head h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .count-badge {
+    font-size: 11px;
+    font-weight: 500;
+    background: var(--bg2);
+    color: var(--text3);
+    padding: 3px 9px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+  }
+
+  /* ── PRODUCT GRID ── */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .prod-card {
+    background: var(--card);
+    padding: 1.25rem;
+    cursor: pointer;
+    transition: background .15s;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+  }
+  .prod-card:hover { background: var(--bg2); }
+
+  .prod-store {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text3);
+  }
+  .store-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+  .prod-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.4;
+    flex: 1;
+  }
+
+  .prod-footer { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
+  .price { font-size: 15px; font-weight: 500; color: var(--text); }
+  .price.sale { color: var(--accent); }
+  .price-old { font-size: 12px; color: var(--text3); text-decoration: line-through; margin-left: 5px; }
+
+  .tag {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 100px;
+  }
+  .tag-trend { background: #E1F5EE; color: #0F6E56; }
+  .tag-sale { background: #FAECE7; color: #993C1D; }
+  .tag-new { background: #E6F1FB; color: #185FA5; }
+
+  /* ── SIDEBAR ── */
+  .sidebar { display: flex; flex-direction: column; gap: 2rem; }
+
+  /* ── TREND RADAR ── */
+  .radar-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .radar-header {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .radar-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .live-dot {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--accent2);
+  }
+  .live-dot::before {
+    content: '';
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent2);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; }
+    50% { opacity: .3; }
+  }
+
+  .trend-row {
+    display: flex;
+    align-items: center;
+    gap: .875rem;
+    padding: .875rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background .15s;
+    text-decoration: none;
+  }
+  .trend-row:last-child { border-bottom: none; }
+  .trend-row:hover { background: var(--bg2); }
+  .trend-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--border2);
+    min-width: 30px;
+    line-height: 1;
+  }
+  .trend-info { flex: 1; }
+  .trend-name { font-size: 13px; font-weight: 500; color: var(--text); }
+  .trend-sub { font-size: 11px; color: var(--text3); margin-top: 2px; }
+  .heat-badge {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 3px 8px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+  .hot { background: #FAECE7; color: #993C1D; }
+  .rising { background: #E1F5EE; color: #0F6E56; }
+  .warm { background: #FAEEDA; color: #854F0B; }
+  .radar-footer {
+    padding: .75rem 1.25rem;
+    font-size: 11px;
+    color: var(--text3);
+    border-top: 1px solid var(--border);
+    line-height: 1.5;
+  }
+
+  /* ── STORES GRID ── */
+  .stores-section { padding: 2rem; max-width: 1200px; margin: 0 auto; }
+  .stores-section > h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+  }
+  .stores-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+  }
+  .store-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    cursor: pointer;
+    transition: all .2s;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .store-card:hover {
+    border-color: var(--border2);
+    background: var(--bg2);
+    transform: translateY(-1px);
+  }
+  .store-card-name { font-size: 14px; font-weight: 500; color: var(--text); }
+  .store-card-desc { font-size: 12px; color: var(--text2); line-height: 1.45; margin-top: 4px; }
+  .store-badge {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 3px 8px;
+    border-radius: 100px;
+    margin-top: 8px;
+    display: inline-block;
+    width: fit-content;
+  }
+
+  /* ── DEALS SECTION ── */
+  .deals-banner {
+    background: var(--text);
+    color: var(--bg);
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .deals-banner-text { font-size: 13px; font-weight: 500; }
+  .deals-banner-text span { color: var(--accent); font-family: 'Playfair Display', serif; font-style: italic; font-size: 16px; }
+  .deals-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .deal-link {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--bg);
+    text-decoration: none;
+    padding: 5px 12px;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 100px;
+    transition: all .2s;
+  }
+  .deal-link:hover { background: rgba(255,255,255,0.12); }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text3);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  /* ── ANIMATIONS ── */
+  .fade-in { animation: fadeIn .4s ease both; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTION VISIBILITY ── */
+  .page-section { display: none; }
+  .page-section.active { display: block; }
+
+  /* ── EMPTY STATE ── */
+  .empty-state {
+    grid-column: 1 / -1;
+    padding: 3rem;
+    text-align: center;
+    color: var(--text3);
+    font-size: 14px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .topbar { padding: 0 1rem; }
+    nav { gap: 1rem; }
+    .hero { padding: 2.5rem 1rem 1.5rem; }
+    .hero::after { display: none; }
+    .filter-bar { padding: .75rem 1rem; }
+    .main { padding: 1.25rem 1rem; }
+    .stores-section { padding: 1.25rem 1rem; }
+    .deals-banner { padding: 1rem; }
+    .search-box { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <a class="logo" href="#">thread<span>z</span></a>
+  <nav id="mainNav">
+    <a class="active" onclick="showSection('trending', this)">Trending</a>
+    <a onclick="showSection('sales', this)">Sales</a>
+    <a onclick="showSection('new', this)">New Arrivals</a>
+    <a onclick="showSection('stores', this)">All Stores</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="search-box">
+      <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><circle cx="6.5" cy="6.5" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <input type="text" placeholder="Search styles…" id="searchInput" oninput="handleSearch(this.value)">
+    </div>
+  </div>
+</header>
+
+<!-- DEALS BANNER -->
+<div class="deals-banner">
+  <div class="deals-banner-text">
+    <span>Spring deals</span> are live — up to 70% off across 12+ stores
+  </div>
+  <div class="deals-links">
+    <a class="deal-link" href="https://www.asos.com/women/sale/" target="_blank">ASOS Sale</a>
+    <a class="deal-link" href="https://www.nordstromrack.com/" target="_blank">Nordstrom Rack</a>
+    <a class="deal-link" href="https://www2.hm.com/en_us/sale.html" target="_blank">H&M Sale</a>
+    <a class="deal-link" href="https://www.zara.com/us/en/sale-woman-l1430.html" target="_blank">Zara Sale</a>
+    <a class="deal-link" href="https://www.forever21.com/category/sale" target="_blank">Forever 21</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Spring / Summer 2026</div>
+  <h1>Every drop, deal &amp;<br><em>trend</em> — one place.</h1>
+  <p>We track what's going viral on Reddit, TikTok, and the runways — then link you directly to the best prices across ASOS, Zara, Nordstrom Rack, Amazon Fashion, H&M, SHEIN, Quince, Uniqlo, Target, and more.</p>
+  <div class="hero-stores">
+    <a class="store-chip" href="https://www.asos.com/" target="_blank">ASOS</a>
+    <a class="store-chip" href="https://www.zara.com/us/" target="_blank">Zara</a>
+    <a class="store-chip" href="https://www.nordstromrack.com/" target="_blank">Nordstrom Rack</a>
+    <a class="store-chip" href="https://www.amazon.com/fashion" target="_blank">Amazon Fashion</a>
+    <a class="store-chip" href="https://www2.hm.com/en_us/" target="_blank">H&M</a>
+    <a class="store-chip" href="https://us.shein.com/" target="_blank">SHEIN</a>
+    <a class="store-chip" href="https://www.quince.com/" target="_blank">Quince</a>
+    <a class="store-chip" href="https://www.uniqlo.com/us/en/" target="_blank">Uniqlo</a>
+    <a class="store-chip" href="https://www.target.com/" target="_blank">Target</a>
+    <a class="store-chip" href="https://www.forever21.com/" target="_blank">Forever 21</a>
+    <a class="store-chip" href="https://www.fashionnova.com/" target="_blank">Fashion Nova</a>
+    <a class="store-chip" href="https://www.boohoo.com/" target="_blank">Boohoo</a>
+  </div>
+</section>
+
+<!-- FILTER BAR -->
+<div class="filter-bar" id="filterBar">
+  <button class="pill active" onclick="filterItems('all',this)">All</button>
+  <button class="pill" onclick="filterItems('women',this)">Women</button>
+  <button class="pill" onclick="filterItems('men',this)">Men</button>
+  <button class="pill" onclick="filterItems('unisex',this)">Unisex</button>
+  <button class="pill" onclick="filterItems('under50',this)">Under $50</button>
+  <button class="pill" onclick="filterItems('sale',this)">On Sale</button>
+  <button class="pill" onclick="filterItems('tops',this)">Tops</button>
+  <button class="pill" onclick="filterItems('bottoms',this)">Bottoms</button>
+  <button class="pill" onclick="filterItems('shoes',this)">Shoes</button>
+  <button class="pill" onclick="filterItems('accessories',this)">Accessories</button>
+</div>
+
+<!-- TRENDING SECTION -->
+<div id="sec-trending" class="page-section active">
+  <div class="main">
+    <div>
+      <div class="section-head">
+        <h2>Trending now</h2>
+        <span class="count-badge" id="itemCount">16 items</span>
+      </div>
+      <div class="products-grid" id="itemsGrid"></div>
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+      <!-- TREND RADAR -->
+      <div class="radar-card">
+        <div class="radar-header">
+          <h3>2026 trend radar</h3>
+          <span class="live-dot">Live</span>
+        </div>
+        <a class="trend-row" href="https://parade.com/shopping/major-fashion-trends-2026-shopping-roundup" target="_blank">
+          <span class="trend-num">01</span>
+          <div class="trend-info"><div class="trend-name">Bold color blocking</div><div class="trend-sub">Bright mixed hues, statement pieces</div></div>
+          <span class="heat-badge hot">▲ Hot</span>
+        </a>
+        <a class="trend-row" href="https://themomedit.com/best-fashion-trends-2026/" target="_blank">
+          <span class="trend-num">02</span>
+          <div class="trend-info"><div class="trend-name">Wide-leg denim</div><div class="trend-sub">Relaxed with a structured waist</div></div>
+          <span class="heat-badge hot">▲ Hot</span>
+        </a>
+        <a class="trend-row" href="https://fashionweekonline.com/highlights-of-2026-spring-fashion-trends" target="_blank">
+          <span class="trend-num">03</span>
+          <div class="trend-info"><div class="trend-name">Fringe &amp; frothy lace</div><div class="trend-sub">Texture-forward movement fabrics</div></div>
+          <span class="heat-badge rising">▲ Rising</span>
+        </a>
+        <a class="trend-row" href="https://themomedit.com/best-fashion-trends-2026/" target="_blank">
+          <span class="trend-num">04</span>
+          <div class="trend-info"><div class="trend-name">Ballet sneakers</div><div class="trend-sub">Flat + sporty hybrid silhouette</div></div>
+          <span class="heat-badge rising">▲ Rising</span>
+        </a>
+        <a class="trend-row" href="https://parade.com/shopping/major-fashion-trends-shopping-roundup-march-2026" target="_blank">
+          <span class="trend-num">05</span>
+          <div class="trend-info"><div class="trend-name">Military cropped jackets</div><div class="trend-sub">Fitted, button-front detail</div></div>
+          <span class="heat-badge warm">● Warm</span>
+        </a>
+        <a class="trend-row" href="https://shopping.yahoo.com/style/clothing/article/style-in-bloom-these-are-the-top-spring-fashion-trends-of-2026-experts-say-193423301.html" target="_blank">
+          <span class="trend-num">06</span>
+          <div class="trend-info"><div class="trend-name">Baby blue everything</div><div class="trend-sub">Season's defining color moment</div></div>
+          <span class="heat-badge warm">● Warm</span>
+        </a>
+        <a class="trend-row" href="https://fashionweekonline.com/highlights-of-2026-spring-fashion-trends" target="_blank">
+          <span class="trend-num">07</span>
+          <div class="trend-info"><div class="trend-name">Structured handbags</div><div class="trend-sub">Clean lines, architectural shapes</div></div>
+          <span class="heat-badge rising">▲ Rising</span>
+        </a>
+        <a class="trend-row" href="https://shopping.yahoo.com/style/clothing/article/style-in-bloom-these-are-the-top-spring-fashion-trends-of-2026-experts-say-193423301.html" target="_blank">
+          <span class="trend-num">08</span>
+          <div class="trend-info"><div class="trend-name">Chiffon &amp; fluid silk</div><div class="trend-sub">Lightweight, airy drape</div></div>
+          <span class="heat-badge rising">▲ Rising</span>
+        </a>
+        <div class="radar-footer">Sources: Parade, Marie Claire, Fashion Week Online, Yahoo Style, The Mom Edit</div>
+      </div>
+
+      <!-- QUICK LINKS -->
+      <div class="radar-card">
+        <div class="radar-header">
+          <h3>Trend sources</h3>
+        </div>
+        <a class="trend-row" href="https://www.reddit.com/r/femalefashionadvice/" target="_blank">
+          <span class="trend-num" style="font-size:14px;min-width:24px">r/</span>
+          <div class="trend-info"><div class="trend-name">r/femalefashionadvice</div><div class="trend-sub">Community picks &amp; inspo</div></div>
+        </a>
+        <a class="trend-row" href="https://www.reddit.com/r/malefashionadvice/" target="_blank">
+          <span class="trend-num" style="font-size:14px;min-width:24px">r/</span>
+          <div class="trend-info"><div class="trend-name">r/malefashionadvice</div><div class="trend-sub">Men's style community</div></div>
+        </a>
+        <a class="trend-row" href="https://www.reddit.com/r/frugalmalefashion/" target="_blank">
+          <span class="trend-num" style="font-size:14px;min-width:24px">r/</span>
+          <div class="trend-info"><div class="trend-name">r/frugalmalefashion</div><div class="trend-sub">Best deals spotted daily</div></div>
+        </a>
+        <a class="trend-row" href="https://www.reddit.com/r/findfashion/" target="_blank">
+          <span class="trend-num" style="font-size:14px;min-width:24px">r/</span>
+          <div class="trend-info"><div class="trend-name">r/findfashion</div><div class="trend-sub">ID &amp; find similar items</div></div>
+        </a>
+        <a class="trend-row" href="https://www.whowhatwear.com/fashion/shopping" target="_blank">
+          <span class="trend-num" style="font-size:14px;min-width:24px">✦</span>
+          <div class="trend-info"><div class="trend-name">Who What Wear</div><div class="trend-sub">Editor-curated trend guides</div></div>
+        </a>
+        <a class="trend-row" href="https://www.vogue.com/fashion/shopping" target="_blank">
+          <span class="trend-num" style="font-size:14px;min-width:24px">✦</span>
+          <div class="trend-info"><div class="trend-name">Vogue Shopping</div><div class="trend-sub">Runway to real life picks</div></div>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- STORES SECTION -->
+<div id="sec-stores" class="page-section">
+  <div class="stores-section">
+    <h2>Shop every store</h2>
+    <div class="stores-grid">
+      <a class="store-card" href="https://www.asos.com/women/sale/" target="_blank">
+        <div class="store-card-name">ASOS</div>
+        <div class="store-card-desc">Huge selection, free returns, student discounts available</div>
+        <span class="store-badge" style="background:#E1F5EE;color:#0F6E56">Sale on now</span>
+      </a>
+      <a class="store-card" href="https://www.zara.com/us/en/sale-woman-l1430.html" target="_blank">
+        <div class="store-card-name">Zara</div>
+        <div class="store-card-desc">Runway-inspired fast fashion, new drops every week</div>
+        <span class="store-badge" style="background:#FAECE7;color:#993C1D">Trending picks</span>
+      </a>
+      <a class="store-card" href="https://www.nordstromrack.com/" target="_blank">
+        <div class="store-card-name">Nordstrom Rack</div>
+        <div class="store-card-desc">Designer brands at up to 70% off retail price</div>
+        <span class="store-badge" style="background:#FAECE7;color:#993C1D">Up to 70% off</span>
+      </a>
+      <a class="store-card" href="https://www.amazon.com/s?k=trending+fashion+2026&i=fashion" target="_blank">
+        <div class="store-card-name">Amazon Fashion</div>
+        <div class="store-card-desc">Prime shipping, The Drop exclusive styles, huge range</div>
+        <span class="store-badge" style="background:#E6F1FB;color:#185FA5">Prime deals</span>
+      </a>
+      <a class="store-card" href="https://www2.hm.com/en_us/sale.html" target="_blank">
+        <div class="store-card-name">H&amp;M</div>
+        <div class="store-card-desc">Affordable basics + trend pieces, active sale section</div>
+        <span class="store-badge" style="background:#FAECE7;color:#993C1D">Sale on now</span>
+      </a>
+      <a class="store-card" href="https://us.shein.com/sale.html" target="_blank">
+        <div class="store-card-name">SHEIN</div>
+        <div class="store-card-desc">Ultra-affordable, massive selection, daily flash deals</div>
+        <span class="store-badge" style="background:#FAECE7;color:#993C1D">Daily deals</span>
+      </a>
+      <a class="store-card" href="https://www.uniqlo.com/us/en/sale/" target="_blank">
+        <div class="store-card-name">Uniqlo</div>
+        <div class="store-card-desc">Quality basics &amp; collabs, Japanese minimal aesthetic</div>
+        <span class="store-badge" style="background:#E6F1FB;color:#185FA5">New arrivals</span>
+      </a>
+      <a class="store-card" href="https://www.forever21.com/category/sale" target="_blank">
+        <div class="store-card-name">Forever 21</div>
+        <div class="store-card-desc">Trendy pieces under $30, constant restocks weekly</div>
+        <span class="store-badge" style="background:#FAECE7;color:#993C1D">Sale</span>
+      </a>
+      <a class="store-card" href="https://www.target.com/c/women-s-clothing-target-a-new-day/-/N-4y6ls" target="_blank">
+        <div class="store-card-name">Target</div>
+        <div class="store-card-desc">A New Day &amp; Wild Fable, great value basics</div>
+        <span class="store-badge" style="background:#E1F5EE;color:#0F6E56">Budget pick</span>
+      </a>
+      <a class="store-card" href="https://www.quince.com/collections/sale" target="_blank">
+        <div class="store-card-name">Quince</div>
+        <div class="store-card-desc">Silk, cashmere &amp; linen — luxury quality without markup</div>
+        <span class="store-badge" style="background:#E6F1FB;color:#185FA5">Cult favorite</span>
+      </a>
+      <a class="store-card" href="https://www.fashionnova.com/collections/sale" target="_blank">
+        <div class="store-card-name">Fashion Nova</div>
+        <div class="store-card-desc">Curve-inclusive, celeb-inspired styles, fast drops</div>
+        <span class="store-badge" style="background:#FAECE7;color:#993C1D">Trending</span>
+      </a>
+      <a class="store-card" href="https://www.boohoo.com/sale" target="_blank">
+        <div class="store-card-name">Boohoo</div>
+        <div class="store-card-desc">UK-based, petite to plus size, constant sales</div>
+        <span class="store-badge" style="background:#FAECE7;color:#993C1D">Sale</span>
+      </a>
+      <a class="store-card" href="https://www.gap.com/browse/category.do?cid=1095580" target="_blank">
+        <div class="store-card-name">Gap</div>
+        <div class="store-card-desc">Classic American style, great denim selection</div>
+        <span class="store-badge" style="background:#FAECE7;color:#993C1D">Sale</span>
+      </a>
+      <a class="store-card" href="https://www.anthropologie.com/sale" target="_blank">
+        <div class="store-card-name">Anthropologie</div>
+        <div class="store-card-desc">Boho-chic, unique prints, beautiful occasion pieces</div>
+        <span class="store-badge" style="background:#E6F1FB;color:#185FA5">Sale section</span>
+      </a>
+      <a class="store-card" href="https://www.urbanoutfitters.com/sale" target="_blank">
+        <div class="store-card-name">Urban Outfitters</div>
+        <div class="store-card-desc">Y2K, vintage, streetwear and indie aesthetics</div>
+        <span class="store-badge" style="background:#FAECE7;color:#993C1D">Sale</span>
+      </a>
+      <a class="store-card" href="https://www.lulus.com/sale" target="_blank">
+        <div class="store-card-name">Lulus</div>
+        <div class="store-card-desc">Event &amp; wedding guest dresses, great occasion wear</div>
+        <span class="store-badge" style="background:#E1F5EE;color:#0F6E56">New in</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>Threadz aggregates links to external retailers. We don't sell products directly. Prices &amp; availability may vary. &nbsp;·&nbsp; <a href="https://www.reddit.com/r/femalefashionadvice/" target="_blank">Reddit Inspo</a> &nbsp;·&nbsp; <a href="https://www.whowhatwear.com/fashion/shopping" target="_blank">Who What Wear</a> &nbsp;·&nbsp; <a href="https://fashionweekonline.com/highlights-of-2026-spring-fashion-trends" target="_blank">FWO Trends</a></p>
+</footer>
+
+<script>
+const ITEMS = [
+  {name:"Wide-leg indigo denim",store:"ASOS",color:"#1D9E75",price:49,display:"$49",old:null,tag:"trend",cat:["women","unisex","bottoms"],url:"https://www.asos.com/women/jeans/wide-leg-jeans/"},
+  {name:"Cropped military jacket",store:"Zara",color:"#D85A30",price:79,display:"$79",old:"$99",tag:"sale",cat:["women","tops"],url:"https://www.zara.com/us/en/woman-jackets-l1203.html"},
+  {name:"Ballet sneaker flat",store:"Amazon",color:"#378ADD",price:32,display:"$32",old:null,tag:"trend",cat:["women","under50","shoes"],url:"https://www.amazon.com/s?k=ballet+sneakers+2026&i=fashion-womens-shoes"},
+  {name:"Bold color-block blazer",store:"H&M",color:"#D85A30",price:45,display:"$45",old:"$65",tag:"sale",cat:["women","unisex","under50","tops"],url:"https://www2.hm.com/en_us/ladies/shop-by-product/jackets-coats.html"},
+  {name:"Fringe linen midi skirt",store:"Quince",color:"#1D9E75",price:60,display:"$60",old:null,tag:"new",cat:["women","bottoms"],url:"https://www.quince.com/collections/skirts"},
+  {name:"Wide-leg satin trousers",store:"SHEIN",color:"#D85A30",price:22,display:"$22",old:"$38",tag:"sale",cat:["women","under50","bottoms"],url:"https://us.shein.com/Women-Wide-Leg-Pants-c-2030.html"},
+  {name:"Structured leather tote",store:"Nordstrom Rack",color:"#378ADD",price:89,display:"$89",old:"$180",tag:"sale",cat:["women","unisex","accessories"],url:"https://www.nordstromrack.com/c/women/handbags"},
+  {name:"Lace-trim slip top",store:"Forever 21",color:"#1D9E75",price:18,display:"$18",old:null,tag:"trend",cat:["women","under50","tops"],url:"https://www.forever21.com/category/tops-women"},
+  {name:"Baby blue linen co-ord set",store:"ASOS",color:"#378ADD",price:55,display:"$55",old:"$72",tag:"sale",cat:["women","tops","bottoms"],url:"https://www.asos.com/women/co-ords/"},
+  {name:"Relaxed-fit linen overshirt",store:"Uniqlo",color:"#D85A30",price:40,display:"$40",old:null,tag:"new",cat:["men","unisex","under50","tops"],url:"https://www.uniqlo.com/us/en/men/shirts/"},
+  {name:"Wide-leg cargo trousers",store:"H&M",color:"#1D9E75",price:35,display:"$35",old:"$50",tag:"sale",cat:["men","unisex","under50","bottoms"],url:"https://www2.hm.com/en_us/men/products/trousers.html"},
+  {name:"Vintage-wash denim jacket",store:"Target",color:"#378ADD",price:40,display:"$40",old:null,tag:"trend",cat:["men","unisex","under50","tops"],url:"https://www.target.com/c/men-s-clothing/-/N-55b1q"},
+  {name:"Studded leather belt",store:"Zara",color:"#D85A30",price:29,display:"$29",old:"$45",tag:"sale",cat:["women","men","unisex","under50","accessories"],url:"https://www.zara.com/us/en/woman-accessories-l1024.html"},
+  {name:"Chiffon flutter midi dress",store:"Fashion Nova",color:"#1D9E75",price:38,display:"$38",old:null,tag:"new",cat:["women","under50"],url:"https://www.fashionnova.com/collections/dresses"},
+  {name:"Oversized knit cardigan",store:"Amazon",color:"#378ADD",price:44,display:"$44",old:"$59",tag:"sale",cat:["women","unisex","under50","tops"],url:"https://www.amazon.com/s?k=oversized+cardigan+2026&i=fashion"},
+  {name:"Dark indigo slim jeans",store:"Quince",color:"#1D9E75",price:50,display:"$50",old:null,tag:"trend",cat:["men","unisex","under50","bottoms"],url:"https://www.quince.com/collections/jeans"},
+  {name:"Satin slip maxi dress",store:"ASOS",color:"#D85A30",price:65,display:"$65",old:"$88",tag:"sale",cat:["women"],url:"https://www.asos.com/women/dresses/maxi-dresses/"},
+  {name:"Structured boxy blazer",store:"Zara",color:"#378ADD",price:89,display:"$89",old:null,tag:"new",cat:["women","unisex","tops"],url:"https://www.zara.com/us/en/woman-blazers-l1185.html"},
+  {name:"Platform loafer",store:"Urban Outfitters",color:"#1D9E75",price:58,display:"$58",old:"$75",tag:"sale",cat:["women","shoes"],url:"https://www.urbanoutfitters.com/womens-shoes"},
+  {name:"Fisherman knit sweater",store:"Gap",color:"#D85A30",price:45,display:"$45",old:"$65",tag:"sale",cat:["men","unisex","under50","tops"],url:"https://www.gap.com/browse/category.do?cid=1049544"},
+];
+
+let activeFilter = "all";
+let searchQuery = "";
+
+function renderItems() {
+  const grid = document.getElementById("itemsGrid");
+  const q = searchQuery.toLowerCase();
+  const filtered = ITEMS.filter(i => {
+    const matchFilter = activeFilter === "all" ? true
+      : activeFilter === "sale" ? i.tag === "sale"
+      : activeFilter === "under50" ? i.price < 50
+      : i.cat.includes(activeFilter);
+    const matchSearch = !q || i.name.toLowerCase().includes(q) || i.store.toLowerCase().includes(q);
+    return matchFilter && matchSearch;
+  });
+
+  document.getElementById("itemCount").textContent = filtered.length + " items";
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '<div class="empty-state">No items match your filter — try a different category.</div>';
+    return;
+  }
+
+  grid.innerHTML = filtered.map(item => `
+    <a class="prod-card fade-in" href="${item.url}" target="_blank">
+      <div class="prod-store">
+        <span class="store-dot" style="background:${item.color}"></span>
+        ${item.store}
+      </div>
+      <div class="prod-name">${item.name}</div>
+      <div class="prod-footer">
+        <div>
+          <span class="price${item.old ? ' sale' : ''}">${item.display}</span>
+          ${item.old ? `<span class="price-old">${item.old}</span>` : ''}
+        </div>
+        <span class="tag tag-${item.tag}">${item.tag === 'trend' ? 'trending' : item.tag === 'sale' ? 'sale' : 'new'}</span>
+      </div>
+    </a>
+  `).join("");
+}
+
+function filterItems(f, btn) {
+  activeFilter = f;
+  document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  renderItems();
+}
+
+function handleSearch(val) {
+  searchQuery = val;
+  renderItems();
+}
+
+function showSection(s, el) {
+  document.querySelectorAll(".page-section").forEach(sec => sec.classList.remove("active"));
+  document.querySelectorAll("nav a").forEach(a => a.classList.remove("active"));
+  document.getElementById("sec-" + (s === "sales" || s === "new" || s === "trending" ? "trending" : s)).classList.add("active");
+  if (el) el.classList.add("active");
+
+  const filterBar = document.getElementById("filterBar");
+  filterBar.style.display = s === "stores" ? "none" : "flex";
+
+  if (s === "sales") {
+    filterItems("sale", document.querySelectorAll(".pill")[5]);
+  } else if (s === "new") {
+    filterItems("all", document.querySelectorAll(".pill")[0]);
+    // filter to new tag
+    activeFilter = "new-tag";
+    document.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+    const grid = document.getElementById("itemsGrid");
+    const filtered = ITEMS.filter(i => i.tag === "new");
+    document.getElementById("itemCount").textContent = filtered.length + " items";
+    grid.innerHTML = filtered.map(item => `
+      <a class="prod-card fade-in" href="${item.url}" target="_blank">
+        <div class="prod-store"><span class="store-dot" style="background:${item.color}"></span>${item.store}</div>
+        <div class="prod-name">${item.name}</div>
+        <div class="prod-footer">
+          <div><span class="price">${item.display}</span></div>
+          <span class="tag tag-new">new</span>
+        </div>
+      </a>
+    `).join("");
+  } else if (s === "trending") {
+    filterItems("all", document.querySelectorAll(".pill")[0]);
+  }
+}
+
+renderItems();
+</script>
+</body>
+</html>
